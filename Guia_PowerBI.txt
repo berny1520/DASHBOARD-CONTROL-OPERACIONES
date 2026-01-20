@@ -1,0 +1,27 @@
+GUÍA RÁPIDA – POWER BI (Control Operacional)
+
+1) Fuente
+- Usa el Google Sheet/Excel como fuente (DATA).
+- Ideal: consolidación diaria/semanal en una tabla única.
+
+2) Transformaciones (Power Query)
+- Convierte HH:MM a duración/minutos (si viene como texto):
+  - Separar por ':' → HH y MM → TotalMin = HH*60 + MM
+- Crea medidas:
+  - HH Plan = SUM(PlanMin)/60
+  - HH Real = SUM(RealMin)/60
+  - HH Efectivas = SUM(EfecMin)/60
+  - HH Interferencias = SUM(IntMin)/60
+  - % Cumplimiento Prom = AVERAGE(% Cumplimiento)
+  - % PPC Prom = AVERAGE(% PPC)
+  - Cumplimiento POD = DIVIDE(SUM(CantReal), SUM(CantPOD))
+
+3) Visuales sugeridos
+- Slicers: Fecha, Turno, Mina, Equipo, Grupo, Tipo Interferencia
+- Cards: KPIs
+- Barras: % Cumplimiento por Equipo
+- Barras: HH Interferencias por Tipo
+- Matriz: Detalle (con formato condicional)
+
+4) Publicación
+- Publica en Workspace y comparte link con permisos.

@@ -1,0 +1,31 @@
+GUÍA RÁPIDA – APPSHEET (Control Operacional)
+
+OBJETIVO
+- Capturar en terreno: Fecha, Turno, Grupo, Capataz, Mina, Equipo, HH, Interferencias, Observaciones.
+- Adjuntar fotos (si aplica) y evidencias.
+- Generar PDF automático (Google Docs) con logo y KPIs del día/turno.
+
+PASOS
+1) Sube 'plantilla_control_operacional.xlsx' a Google Drive y ábrela como Google Sheets.
+2) Asegura que la hoja se llame 'DATA' y las columnas sean idénticas.
+3) AppSheet > New App > Start with your own data > selecciona el Google Sheet.
+4) En Data > Columns:
+   - Define tipos:
+     Fecha = Date
+     HH:MM* = Time (o Text si prefieres HH:MM)
+     Cant. POD / Cant. Real = Number
+     % Cumplimiento / % PPC = Decimal
+   - Enum (desplegables): Turno, Grupo, Mina, Equipo, Tipo Interferencia.
+5) Views:
+   - Form (Ingreso)
+   - Table (Registro)
+   - Dashboard (KPIs + gráficos)
+6) Automation (Bots):
+   - Event: On Add / On Update
+   - Task: Create a file (Google Docs template → PDF)
+   - Guarda en carpeta: /REPORTES_CONTROL_OPERACIONAL/
+7) Seguridad:
+   - Controla acceso por correo (operadores/turnos)
+
+RESULTADO
+- App móvil + datos centralizados + reportes PDF automáticos.

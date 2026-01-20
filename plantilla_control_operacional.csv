@@ -1,0 +1,2 @@
+Fecha,Turno,Grupo,Capataz,Mina,Postura,Actividad a ejecutar,Un,Equipo,Cant. POD,Cant. Real,Observaciones,HH:MM Inicio Trabajos Plan,HH:MM Termino Trabajos Plan,HH:MM Inicio Trabajos Real,HH:MM Termino Trabajos Real,HH:MM Efectivas,Interferencias,Tipo Interferencia,HH:MM Inicio Int.,HH:MM Termino Int.,HH:MM Interferencias,% Cumplimiento,% PPC,Actividad
+2026-01-22,A,Grupo_1,Carlos Perez,Teniente,Postura 1,Perforación avance,m,Boomer S1D,100,95,OK,07:00,08:30,07:10,08:40,01:20,Sí,Interferencia Operacional,07:40,07:55,00:15,95,80,Actividad 001

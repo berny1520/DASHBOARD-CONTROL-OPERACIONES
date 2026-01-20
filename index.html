@@ -1,71 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Dashboard Control Operacional</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-body{font-family:Arial;background:#f4f6f9;margin:20px}
-h1{color:#0f172a}
-.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:15px}
-button{padding:8px 12px;background:#1e40af;color:#fff;border:none;border-radius:5px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{border:1px solid #ddd;padding:6px;text-align:center}
-th{background:#1e40af;color:#fff}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Software – Control Operacional (Dashboard)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">LOGO</div>
+      <div>
+        <div class="title">Software – Control Operacional</div>
+        <div class="subtitle">Dashboard local (CSV offline) • XLSX opcional (modo online)</div>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="btn">
+        Cargar archivo
+        <input id="fileInput" type="file" accept=".csv,.xlsx" hidden>
+      </label>
+      <button class="btn secondary" id="btnExportCSV" disabled>Exportar CSV filtrado</button>
+      <button class="btn secondary" id="btnPrint" disabled>Exportar PDF (Imprimir)</button>
+      <button class="btn ghost" id="btnReset" disabled>Reset filtros</button>
+    </div>
+  </header>
 
-<h1>Dashboard de Control Operacional</h1>
+  <main class="container">
+    <section class="card">
+      <div class="card-title">1) Carga de datos</div>
+      <div class="help">
+        Recomendado (offline): <b>CSV</b>. Si cargas XLSX, el software intentará leerlo; si tu navegador bloquea/da error, exporta a CSV desde Excel y vuelve a cargar.
+      </div>
+      <div class="dropzone" id="dropzone">
+        Arrastra y suelta tu archivo aquí o usa <b>Cargar archivo</b>.
+        <div class="small">Formatos: .csv (offline) / .xlsx (según navegador)</div>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
 
-<div class="card">
-<input type="file" id="fileInput" />
-</div>
+    <section class="grid">
+      <section class="card">
+        <div class="card-title">2) Filtros</div>
+        <div class="filters" id="filters"></div>
+        <div class="small muted">Tip: Filtra por Mina + Turno + Equipo para ver interferencias y cumplimiento por cuadrilla.</div>
+      </section>
 
-<div class="card">
-<canvas id="chartCumplimiento"></canvas>
-</div>
+      <section class="card">
+        <div class="card-title">3) KPIs</div>
+        <div class="kpis" id="kpis"></div>
+        <div class="small muted">HH se calcula con HH:MM → minutos. Si faltan campos, se omiten en el cálculo.</div>
+      </section>
+    </section>
 
-<div class="card">
-<table id="dataTable"></table>
-</div>
+    <section class="grid">
+      <section class="card">
+        <div class="card-title">4) Gráfico – % Cumplimiento por Equipo (Top 12)</div>
+        <canvas id="chartCumpl" height="180"></canvas>
+      </section>
+      <section class="card">
+        <div class="card-title">5) Gráfico – HH Interferencias por Tipo (Top 12)</div>
+        <canvas id="chartInt" height="180"></canvas>
+      </section>
+    </section>
 
-<script>
-document.getElementById('fileInput').addEventListener('change', function(e){
- const file = e.target.files[0];
- const reader = new FileReader();
- reader.onload = function(evt){
-   const data = new Uint8Array(evt.target.result);
-   const workbook = XLSX.read(data, {type:'array'});
-   const sheet = workbook.Sheets[workbook.SheetNames[0]];
-   const json = XLSX.utils.sheet_to_json(sheet);
-   renderTable(json);
-   renderChart(json);
- };
- reader.readAsArrayBuffer(file);
-});
+    <section class="card">
+      <div class="card-title">6) Tabla de registros (filtrada)</div>
+      <div class="table-wrap">
+        <table id="dataTable"></table>
+      </div>
+    </section>
+  </main>
 
-function renderTable(data){
- const table = document.getElementById('dataTable');
- table.innerHTML = "";
- if(data.length === 0) return;
- const headers = Object.keys(data[0]);
- let thead = "<tr>" + headers.map(h=>"<th>"+h+"</th>").join("") + "</tr>";
- let rows = data.map(r=>"<tr>"+headers.map(h=>"<td>"+(r[h]||"")+"</td>").join("")+"</tr>").join("");
- table.innerHTML = thead + rows;
-}
+  <footer class="footer">
+    <div>Versión v2 • Generado: <span id="buildTime"></span></div>
+  </footer>
 
-function renderChart(data){
- const ctx = document.getElementById('chartCumplimiento').getContext('2d');
- const labels = data.map(d=>d.Equipo);
- const valores = data.map(d=>Number(d["% Cumplimiento"])||0);
- new Chart(ctx, {
-   type:'bar',
-   data:{labels:labels,datasets:[{label:'% Cumplimiento',data:valores}]}
- });
-}
-</script>
-
+  <script src="app.js"></script>
 </body>
 </html>
