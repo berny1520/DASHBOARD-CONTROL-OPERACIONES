@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Control Operacional</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:20px}
+h1{color:#0f172a}
+.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:15px}
+button{padding:8px 12px;background:#1e40af;color:#fff;border:none;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid #ddd;padding:6px;text-align:center}
+th{background:#1e40af;color:#fff}
+</style>
+</head>
+<body>
+
+<h1>Dashboard de Control Operacional</h1>
+
+<div class="card">
+<input type="file" id="fileInput" />
+</div>
+
+<div class="card">
+<canvas id="chartCumplimiento"></canvas>
+</div>
+
+<div class="card">
+<table id="dataTable"></table>
+</div>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function(e){
+ const file = e.target.files[0];
+ const reader = new FileReader();
+ reader.onload = function(evt){
+   const data = new Uint8Array(evt.target.result);
+   const workbook = XLSX.read(data, {type:'array'});
+   const sheet = workbook.Sheets[workbook.SheetNames[0]];
+   const json = XLSX.utils.sheet_to_json(sheet);
+   renderTable(json);
+   renderChart(json);
+ };
+ reader.readAsArrayBuffer(file);
+});
+
+function renderTable(data){
+ const table = document.getElementById('dataTable');
+ table.innerHTML = "";
+ if(data.length === 0) return;
+ const headers = Object.keys(data[0]);
+ let thead = "<tr>" + headers.map(h=>"<th>"+h+"</th>").join("") + "</tr>";
+ let rows = data.map(r=>"<tr>"+headers.map(h=>"<td>"+(r[h]||"")+"</td>").join("")+"</tr>").join("");
+ table.innerHTML = thead + rows;
+}
+
+function renderChart(data){
+ const ctx = document.getElementById('chartCumplimiento').getContext('2d');
+ const labels = data.map(d=>d.Equipo);
+ const valores = data.map(d=>Number(d["% Cumplimiento"])||0);
+ new Chart(ctx, {
+   type:'bar',
+   data:{labels:labels,datasets:[{label:'% Cumplimiento',data:valores}]}
+ });
+}
+</script>
+
+</body>
+</html>
